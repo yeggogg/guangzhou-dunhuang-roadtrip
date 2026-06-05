@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广州 → 敦煌 · 9天自驾攻略</title>
+<style>
+  :root {
+    --sand: #e8d5b7;
+    --cave: #c4925a;
+    --sky: #3a7ca5;
+    --oasis: #5b8c5a;
+    --text: #2c2c2c;
+    --light: #fdf8f3;
+    --card: #fff;
+    --accent: #d4764e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533535 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Cpath d='M0 150 Q100 80 200 120 Q300 160 400 100 Q500 40 600 90 Q700 140 800 80 Q900 20 1000 70 Q1100 120 1200 60 L1200 200 L0 200Z' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") repeat-x bottom;
+    opacity: 0.5;
+  }
+  .hero h1 {
+    font-size: 3em;
+    font-weight: 900;
+    letter-spacing: 4px;
+    position: relative;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero .subtitle {
+    font-size: 1.3em;
+    margin-top: 12px;
+    opacity: 0.85;
+    position: relative;
+  }
+  .hero .meta {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero .meta span {
+    background: rgba(255,255,255,0.12);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Route Bar */
+  .route-bar {
+    background: #fff;
+    padding: 16px 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    text-align: center;
+  }
+  .route-bar .stop {
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 0 2px;
+    border-radius: 16px;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #888;
+    transition: 0.2s;
+  }
+  .route-bar .stop.active { background: var(--accent); color: #fff; }
+  .route-bar .arrow { display: inline-block; color: #ccc; margin: 0 4px; }
+
+  /* Container */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* Overview Cards */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 40px auto;
+    max-width: 1000px;
+    padding: 0 20px;
+  }
+  .overview .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .overview .card .num {
+    font-size: 2.2em;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .overview .card .label { font-size: 0.9em; color: #888; margin-top: 4px; }
+
+  /* Day Cards */
+  section { margin: 50px auto; max-width: 1000px; padding: 0 20px; }
+  .section-title {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-bottom: 30px;
+    padding-left: 16px;
+    border-left: 5px solid var(--accent);
+  }
+  .day-card {
+    background: #fff;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .day-card:hover { transform: translateY(-2px); }
+  .day-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+  }
+  .day-num {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4em; font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .day-num.drive { background: var(--sky); }
+  .day-num.play { background: var(--oasis); }
+  .day-num.mixed { background: var(--cave); }
+  .day-info h3 { font-size: 1.15em; }
+  .day-info .route { font-size: 0.9em; color: #888; margin-top: 2px; }
+  .day-body { padding: 24px 28px; display: none; }
+  .day-card.open .day-body { display: block; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .info-item {
+    background: #faf7f3;
+    padding: 14px 16px;
+    border-radius: 10px;
+  }
+  .info-item .key { font-size: 0.8em; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+  .info-item .val { font-weight: 700; font-size: 1.05em; margin-top: 2px; }
+
+  .day-body h4 {
+    font-size: 1em;
+    color: var(--accent);
+    margin: 16px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px dashed #f0e6d8;
+  }
+  .day-body h4:first-child { margin-top: 0; }
+  .day-body ul { padding-left: 20px; }
+  .day-body li { margin-bottom: 6px; font-size: 0.95em; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tag.hotel { background: #e8f0fe; color: #3a7ca5; }
+  .tag.food { background: #fef3e4; color: #d4764e; }
+  .tag.tip { background: #e8f5e9; color: #5b8c5a; }
+  .tag.warn { background: #fdecea; color: #c0392b; }
+
+  /* Map */
+  .map-section { background: #fff; padding: 40px 0; margin: 40px 0; }
+  .map-container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .map-container svg { width: 100%; height: auto; }
+
+  /* Budget */
+  .budget-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .budget-table th, .budget-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #eee; }
+  .budget-table th { background: #faf7f3; font-weight: 700; font-size: 0.9em; color: #888; }
+  .budget-table .total { font-weight: 900; font-size: 1.1em; background: #fef3e4; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #aaa;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2em; }
+    .hero .meta { gap: 10px; }
+    .hero .meta span { font-size: 0.8em; padding: 6px 14px; }
+    .day-header { padding: 16px; }
+    .day-body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>广州 → 敦煌</h1>
+  <div class="subtitle">穿越六省 · 三千公里 · 丝绸之路自驾之旅</div>
+  <div class="meta">
+    <span>📅 7月3日 - 7月11日（9天）</span>
+    <span>👨‍👩‍👧 4大3小</span>
+    <span>🚗 自驾 · 飞机返程</span>
+    <span>🏨 舒适型住宿</span>
+  </div>
+</div>
+
+<!-- Route Bar -->
+<div class="route-bar">
+  <span class="stop active">广州</span><span class="arrow">→</span>
+  <span class="stop">衡阳</span><span class="arrow">→</span>
+  <span class="stop">长沙</span><span class="arrow">→</span>
+  <span class="stop">荆州</span><span class="arrow">→</span>
+  <span class="stop">西安</span><span class="arrow">→</span>
+  <span class="stop">天水</span><span class="arrow">→</span>
+  <span class="stop">兰州</span><span class="arrow">→</span>
+  <span class="stop">张掖</span><span class="arrow">→</span>
+  <span class="stop">敦煌</span>
+</div>
+
+<!-- Overview -->
+<div class="overview">
+  <div class="card"><div class="num">3,100</div><div class="label">总里程（公里）</div></div>
+  <div class="card"><div class="num">9</div><div class="label">游玩天数</div></div>
+  <div class="card"><div class="num">8</div><div class="label">途经城市</div></div>
+  <div class="card"><div class="num">6</div><div class="label">穿越省份</div></div>
+  <div class="card"><div class="num">~5h</div><div class="label">日均驾驶</div></div>
+  <div class="card"><div class="num">3</div><div class="label">世界遗产</div></div>
+</div>
+
+<!-- Route Map -->
+<div class="map-section">
+  <div class="map-container">
+    <svg viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background -->
+      <rect width="1000" height="280" fill="#fdf8f3" rx="12"/>
+      <!-- Route line -->
+      <path d="M80,180 Q150,170 200,160 Q280,140 340,130 Q400,115 480,100 Q560,85 620,70 Q700,55 760,50 Q820,45 880,55 Q920,60 940,70"
+            fill="none" stroke="#d4764e" stroke-width="4" stroke-linecap="round" stroke-dasharray="8,4"/>
+      <!-- Cities -->
+      <circle cx="80" cy="180" r="10" fill="#d4764e"/><text x="80" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2c">广州</text>
+      <circle cx="200" cy="160" r="7" fill="#c4925a"/><text x="200" y="185" text-anchor="middle" font-size="12" fill="#666">衡阳</text>
+      <circle cx="340" cy="130" r="7" fill="#c4925a"/><text x="340" y="155" text-anchor="middle" font-size="12" fill="#666">长沙</text>
+      <circle cx="480" cy="100" r="7" fill="#c4925a"/><text x="480" y="125" text-anchor="middle" font-size="12" fill="#666">荆州</text>
+      <circle cx="620" cy="70" r="9" fill="#d4764e"/><text x="620" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2c">西安</text>
+      <circle cx="700" cy="55" r="7" fill="#c4925a"/><text x="700" y="80" text-anchor="middle" font-size="12" fill="#666">天水</text>
+      <circle cx="760" cy="50" r="7" fill="#c4925a"/><text x="760" y="75" text-anchor="middle" font-size="12" fill="#666">兰州</text>
+      <circle cx="820" cy="45" r="7" fill="#c4925a"/><text x="820" y="70" text-anchor="middle" font-size="12" fill="#666">张掖</text>
+      <circle cx="940" cy="70" r="11" fill="#d4764e"/><text x="940" y="95" text-anchor="middle" font-size="14" font-weight="900" fill="#d4764e">敦煌🏁</text>
+      <!-- Plane icon -->
+      <text x="940" y="45" text-anchor="middle" font-size="20">✈️</text>
+      <!-- Province labels -->
+      <text x="140" y="235" font-size="11" fill="#ccc">广东</text>
+      <text x="270" y="220" font-size="11" fill="#ccc">湖南</text>
+      <text x="410" y="200" font-size="11" fill="#ccc">湖北</text>
+      <text x="570" y="180" font-size="11" fill="#ccc">陕西</text>
+      <text x="730" y="170" font-size="11" fill="#ccc">甘肃</text>
+    </svg>
+  </div>
+</div>
+
+<!-- Day-by-Day -->
+<section>
+  <div class="section-title">📋 每日行程</div>
+
+  <!-- Day 1 -->
+  <div class="day-card open">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num drive">D1</div>
+      <div class="day-info">
+        <h3>广州 → 衡阳 · 南岳衡山</h3>
+        <div class="route">🚗 约450km · 5小时 · 京港澳高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/3 周六</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">450km / 5h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥220</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">衡阳南岳区</div></div>
+        <div class="info-item"><div class="key">海拔</div><div class="val">衡山 1300m</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>07:00</b> 广州出发，沿京港澳高速北上</li>
+        <li><b>12:00</b> 抵达衡阳，午餐品尝衡阳鱼粉</li>
+        <li><b>14:00</b> 游览南岳衡山（建议索道上山，节省体力）</li>
+        <li><b>18:00</b> 祝融峰看日落，下山入住酒店</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">舒适</span> 衡阳南岳逸山逸水酒店 — 靠近景区入口，家庭房宽敞，约 ¥400/晚</p>
+      <p><span class="tag hotel">高端</span> 衡山君雅国际酒店 — 山景房，约 ¥600/晚</p>
+      <h4>🍜 美食</h4>
+      <p>衡阳鱼粉、南岳斋菜、衡东土菜</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">亲子</span> 衡山索道对小孩友好，山顶凉爽适合避暑 <span class="tag warn">注意</span> 7月雷雨多发，备好雨具</p>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num play">D2</div>
+      <div class="day-info">
+        <h3>衡阳 → 长沙 · 星城漫步</h3>
+        <div class="route">🚗 约200km · 2.5小时 · 京港澳高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/4 周日</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">200km / 2.5h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥100</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">长沙市中心</div></div>
+        <div class="info-item"><div class="key">主题</div><div class="val">城市休闲</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>08:00</b> 衡阳出发，轻松驾驶</li>
+        <li><b>10:30</b> 抵达长沙，入住酒店</li>
+        <li><b>11:00</b> 岳麓书院 + 爱晚亭（千年学府）</li>
+        <li><b>14:00</b> 橘子洲头，看青年毛泽东雕像</li>
+        <li><b>17:00</b> 太平街 + 坡子街美食之旅</li>
+        <li><b>20:00</b> 湘江夜景散步</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">舒适</span> 长沙尼依格罗酒店（IFS楼上）— 市中心，约 ¥550/晚</p>
+      <p><span class="tag hotel">舒适</span> 长沙君悦酒店 — 湘江边，约 ¥650/晚</p>
+      <h4>🍜 美食</h4>
+      <p>臭豆腐、糖油粑粑、口味虾、茶颜悦色奶茶、剁椒鱼头</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">亲子</span> 橘子洲有观光小火车，小孩会喜欢 <span class="tag food">必吃</span> 茶颜悦色只有长沙有！</p>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num mixed">D3</div>
+      <div class="day-info">
+        <h3>长沙 → 荆州 · 三国古城</h3>
+        <div class="route">🚗 约350km · 4小时 · 长张高速→二广高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/5 周一</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">350km / 4h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥170</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">荆州古城附近</div></div>
+        <div class="info-item"><div class="key">主题</div><div class="val">三国文化</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>08:00</b> 长沙出发</li>
+        <li><b>12:00</b> 抵达荆州，午餐</li>
+        <li><b>14:00</b> 荆州古城墙（中国保存最完好的古城墙之一）</li>
+        <li><b>16:00</b> 荆州博物馆（西汉古尸、越王勾践剑）</li>
+        <li><b>18:00</b> 张居正故居，古城夜色</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">舒适</span> 荆州万达嘉华酒店 — 约 ¥380/晚</p>
+      <p><span class="tag hotel">舒适</span> 荆州古城宾馆 — 古城内，位置绝佳，约 ¥280/晚</p>
+      <h4>🍜 美食</h4>
+      <p>荆州鱼糕、公安锅盔、早堂面、荆州三宝</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">亲子</span> 古城墙可以骑自行车，孩子们会喜欢</p>
+    </div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num drive">D4</div>
+      <div class="day-info">
+        <h3>荆州 → 西安 · 穿越秦岭</h3>
+        <div class="route">🚗 约600km · 7小时 · 二广高速→连霍高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/6 周二</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">600km / 7h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥300</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">西安钟楼附近</div></div>
+        <div class="info-item"><div class="key">亮点</div><div class="val">秦岭隧道群</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>06:30</b> 早出发，今天是最长驾驶日</li>
+        <li><b>10:00</b> 服务区休息（建议十堰附近）</li>
+        <li><b>13:00</b> 穿越秦岭隧道群，风景壮丽</li>
+        <li><b>15:00</b> 抵达西安，入住酒店休整</li>
+        <li><b>18:00</b> 回民街美食探索</li>
+        <li><b>20:00</b> 钟楼夜景</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">高端体验</span> 西安索菲特传奇酒店 — 历史建筑改造，钟楼旁，约 ¥1200/晚 ⭐推荐</p>
+      <p><span class="tag hotel">舒适</span> 西安美居酒店（钟楼店）— 约 ¥450/晚</p>
+      <h4>🍜 美食</h4>
+      <p>羊肉泡馍、肉夹馍、biangbiang面、凉皮、贾三灌汤包</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag warn">注意</span> 秦岭段隧道多、限速多，注意安全 <span class="tag tip">亲子</span> 车上备好零食和娱乐，今天是唯一的长途日</p>
+    </div>
+  </div>
+
+  <!-- Day 5 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num play">D5</div>
+      <div class="day-info">
+        <h3>西安 · 十三朝古都（全天游玩）</h3>
+        <div class="route">🚗 市内短途 · 无需长途驾驶</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/7 周三</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">市内交通</div></div>
+        <div class="info-item"><div class="key">门票</div><div class="val">兵马俑 ¥120/人</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">续住西安</div></div>
+        <div class="info-item"><div class="key">世界遗产</div><div class="val">兵马俑 ⭐</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>08:00</b> 出发前往兵马俑（建议早去避开人流）</li>
+        <li><b>09:00-12:00</b> 秦始皇兵马俑博物馆（世界第八大奇迹）</li>
+        <li><b>12:30</b> 临潼午餐</li>
+        <li><b>14:30</b> 西安古城墙骑行（全长13.7km，可租自行车）</li>
+        <li><b>17:00</b> 大雁塔 + 大慈恩寺</li>
+        <li><b>19:00</b> 大唐不夜城（夜景绝美，孩子会喜欢）</li>
+      </ul>
+      <h4>🍜 美食</h4>
+      <p>葫芦头、水盆羊肉、甑糕、酸梅汤</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">亲子</span> 城墙上骑双人自行车超好玩 <span class="tag warn">注意</span> 兵马俑人流量大，务必提前网上购票</p>
+    </div>
+  </div>
+
+  <!-- Day 6 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num mixed">D6</div>
+      <div class="day-info">
+        <h3>西安 → 天水 · 麦积烟雨</h3>
+        <div class="route">🚗 约350km · 4小时 · 连霍高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/8 周四</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">350km / 4h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥170</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">天水市区</div></div>
+        <div class="info-item"><div class="key">世界遗产</div><div class="val">麦积山 ⭐</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>08:00</b> 西安出发，沿连霍高速西行</li>
+        <li><b>12:00</b> 抵达天水，午餐品尝天水呱呱</li>
+        <li><b>14:00</b> 麦积山石窟（中国四大石窟之一，悬崖上的佛国）</li>
+        <li><b>17:00</b> 伏羲庙（华夏始祖）</li>
+        <li><b>19:00</b> 天水市区晚餐</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">舒适</span> 天水嘉孚酒店 — 约 ¥350/晚</p>
+      <p><span class="tag hotel">舒适</span> 天水阳光饭店 — 约 ¥280/晚</p>
+      <h4>🍜 美食</h4>
+      <p>天水呱呱、浆水面、天水杂烩、秦安蜜桃（7月正是季节！）</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">亲子</span> 麦积山栈道有护栏，但恐高需注意 <span class="tag food">季节限定</span> 7月秦安蜜桃正甜，一定要买！</p>
+    </div>
+  </div>
+
+  <!-- Day 7 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num mixed">D7</div>
+      <div class="day-info">
+        <h3>天水 → 兰州 · 黄河之都</h3>
+        <div class="route">🚗 约300km · 3.5小时 · 连霍高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/9 周五</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">300km / 3.5h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥150</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">兰州市中心</div></div>
+        <div class="info-item"><div class="key">海拔</div><div class="val">1520m</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>08:00</b> 天水出发</li>
+        <li><b>11:30</b> 抵达兰州，入住酒店</li>
+        <li><b>12:00</b> 午餐：正宗兰州牛肉面（马子禄/吾穆勒）</li>
+        <li><b>14:00</b> 白塔山公园 + 黄河铁桥（中山桥）</li>
+        <li><b>16:00</b> 水车博览园 + 黄河母亲雕像</li>
+        <li><b>18:00</b> 正宁路夜市（牛奶鸡蛋醪糟必喝！）</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">舒适</span> 兰州凯悦酒店 — 黄河景观，约 ¥600/晚</p>
+      <p><span class="tag hotel">舒适</span> 兰州皇冠假日酒店 — 约 ¥500/晚</p>
+      <h4>🍜 美食</h4>
+      <p>牛肉面（一清二白三红四绿五黄）、手抓羊肉、甜醅子、灰豆子、牛奶鸡蛋醪糟</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag food">必吃</span> 兰州牛肉面要早上吃，汤最鲜 <span class="tag tip">亲子</span> 黄河边可以坐羊皮筏子（注意安全）</p>
+    </div>
+  </div>
+
+  <!-- Day 8 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num mixed">D8</div>
+      <div class="day-info">
+        <h3>兰州 → 张掖 · 彩虹丹霞</h3>
+        <div class="route">🚗 约500km · 5.5小时 · 连霍高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/10 周六</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">500km / 5.5h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥240</div></div>
+        <div class="info-item"><div class="key">住宿</div><div class="val">张掖丹霞附近</div></div>
+        <div class="info-item"><div class="key">世界遗产</div><div class="val">七彩丹霞 ⭐</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>07:00</b> 兰州出发，沿河西走廊西行</li>
+        <li><b>12:30</b> 抵达张掖，午餐</li>
+        <li><b>14:00</b> 张掖七彩丹霞景区（建议下午去，夕阳下色彩最绚烂）</li>
+        <li><b>18:00</b> 4号观景台看日落（丹霞最美时刻）</li>
+        <li><b>20:00</b> 张掖市区晚餐</li>
+      </ul>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">舒适</span> 张掖丹霞明珠酒店 — 靠近景区，约 ¥380/晚</p>
+      <p><span class="tag hotel">高端体验</span> 张掖宾馆 — 园林式酒店，约 ¥550/晚 ⭐推荐</p>
+      <h4>🍜 美食</h4>
+      <p>张掖搓鱼面、炒拨拉、羊肉垫卷子、张掖卤肉</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">摄影</span> 下午4点后进丹霞，光线最好 <span class="tag warn">注意</span> 景区内不能飞无人机</p>
+    </div>
+  </div>
+
+  <!-- Day 9 -->
+  <div class="day-card">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num play">D9</div>
+      <div class="day-info">
+        <h3>张掖 → 敦煌 · 丝路终点 🏁</h3>
+        <div class="route">🚗 约600km · 6.5小时 · 连霍高速→柳格高速</div>
+      </div>
+      <div style="margin-left:auto;font-size:1.2em;color:#ccc;">7/11 周日</div>
+    </div>
+    <div class="day-body">
+      <div class="info-grid">
+        <div class="info-item"><div class="key">驾驶</div><div class="val">600km / 6.5h</div></div>
+        <div class="info-item"><div class="key">高速费</div><div class="val">约 ¥280</div></div>
+        <div class="info-item"><div class="key">莫高窟</div><div class="val">需提前预约！</div></div>
+        <div class="info-item"><div class="key">返程</div><div class="val">✈️ 敦煌机场</div></div>
+      </div>
+      <h4>🕐 时间安排</h4>
+      <ul>
+        <li><b>06:00</b> 张掖出发，最后一段征程</li>
+        <li><b>08:30</b> 途经嘉峪关（可选快速打卡关城，约1小时）</li>
+        <li><b>13:00</b> 抵达敦煌！午餐</li>
+        <li><b>15:00</b> 鸣沙山月牙泉（骑骆驼、滑沙）</li>
+        <li><b>18:00</b> 沙漠日落</li>
+        <li><b>20:00</b> 沙洲夜市庆功宴</li>
+        <li><b>次日</b> 上午莫高窟 → 下午敦煌机场 ✈️ 飞回广州</li>
+      </ul>
+      <h4>⚠️ 重要提醒</h4>
+      <p><span class="tag warn">必读</span> 莫高窟门票需<b>提前30天</b>在官网预约！A类票每天限6000张，7月旺季务必尽早抢票。建议预约<b>7月12日上午</b>场次。</p>
+      <h4>🏨 住宿推荐</h4>
+      <p><span class="tag hotel">高端体验</span> 敦煌山庄 — 沙漠景观，丝路风情，约 ¥900/晚 ⭐强烈推荐</p>
+      <p><span class="tag hotel">舒适</span> 敦煌国际酒店 — 约 ¥500/晚</p>
+      <h4>🍜 美食</h4>
+      <p>驴肉黄面、敦煌酿皮、羊肉粉汤、杏皮水、李广杏（7月正是季节！）</p>
+      <h4>💡 贴士</h4>
+      <p><span class="tag tip">亲子</span> 鸣沙山骑骆驼是孩子们的最爱 <span class="tag food">季节限定</span> 7月李广杏成熟，一定要尝 <span class="tag warn">注意</span> 沙漠防晒！帽子墨镜防晒霜必备</p>
+    </div>
+  </div>
+</section>
+
+<!-- Budget -->
+<section>
+  <div class="section-title">💰 预算估算（7人合计）</div>
+  <div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,0.06);overflow-x:auto;">
+  <table class="budget-table">
+    <tr><th>项目</th><th>明细</th><th>估算费用</th></tr>
+    <tr><td>🚗 油费</td><td>3100km，SUV油耗约10L/100km，油价约8元/L</td><td>约 ¥2,500</td></tr>
+    <tr><td>🛣️ 高速费</td><td>全程高速约3000km</td><td>约 ¥1,600</td></tr>
+    <tr><td>🏨 住宿</td><td>9晚 × 3间房 × 均价¥450</td><td>约 ¥12,000</td></tr>
+    <tr><td>🎫 门票</td><td>兵马俑¥120 + 麦积山¥90 + 丹霞¥75 + 莫高窟¥238 + 鸣沙山¥110 + 其他</td><td>约 ¥6,000</td></tr>
+    <tr><td>🍜 餐饮</td><td>7人 × 9天 × ¥120/天</td><td>约 ¥7,500</td></tr>
+    <tr><td>✈️ 返程机票</td><td>敦煌→广州（经停/转机），7人</td><td>约 ¥10,000-14,000</td></tr>
+    <tr><td>📦 车辆托运</td><td>敦煌→广州 汽车托运（可选）</td><td>约 ¥3,000-4,000</td></tr>
+    <tr class="total"><td><b>合计</b></td><td>不含车辆托运</td><td><b>约 ¥40,000-44,000</b></td></tr>
+  </table>
+  </div>
+  <p style="margin-top:12px;color:#888;font-size:0.9em;">* 人均约 ¥5,700-6,300。车辆可选择托运回广州（约3-4千），或由一人开回。</p>
+</section>
+
+<!-- Tips -->
+<section>
+  <div class="section-title">📝 出行锦囊</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+      <h4 style="color:var(--accent);margin-bottom:10px;">👶 带娃须知</h4>
+      <ul style="padding-left:18px;font-size:0.93em;">
+        <li>车上备足零食、水、湿巾</li>
+        <li>下载离线动画/故事（西北路段信号不稳定）</li>
+        <li>每天准备小惊喜（贴纸、小玩具）</li>
+        <li>敦煌段注意防晒，给孩子备遮阳帽+防晒衣</li>
+        <li>海拔最高约3000m（过秦岭），一般无高反</li>
+      </ul>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+      <h4 style="color:var(--accent);margin-bottom:10px;">🚗 车辆检查</h4>
+      <ul style="padding-left:18px;font-size:0.93em;">
+        <li>出发前做全面保养（机油、刹车、轮胎）</li>
+        <li>备胎检查，带上充气泵</li>
+        <li>西北段加油站间距大，过半就加油</li>
+        <li>下载离线地图（甘肃段信号覆盖差）</li>
+        <li>建议SUV，西北部分路段路况一般</li>
+      </ul>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+      <h4 style="color:var(--accent);margin-bottom:10px;">🌤️ 天气与衣物</h4>
+      <ul style="padding-left:18px;font-size:0.93em;">
+        <li>7月广州-长沙段：30-35°C，湿热</li>
+        <li>西安-天水段：25-35°C，干燥</li>
+        <li>兰州-敦煌段：20-32°C，昼夜温差大（10°C+）</li>
+        <li>带薄外套+防晒衣+墨镜+宽檐帽</li>
+        <li>敦煌沙漠建议带纱巾/面罩防沙</li>
+      </ul>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+      <h4 style="color:var(--accent);margin-bottom:10px;">🎫 提前预订清单</h4>
+      <ul style="padding-left:18px;font-size:0.93em;">
+        <li>🔴 <b>莫高窟门票</b> — 提前30天！</li>
+        <li>🟡 兵马俑门票 — 提前7天</li>
+        <li>🟡 沿途酒店 — 7月旺季建议提前订</li>
+        <li>🟢 七彩丹霞 — 可当天购票</li>
+        <li>🟢 麦积山石窟 — 可当天购票</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🚗 广州 → 敦煌 · 丝绸之路自驾攻略 | 7月3日-11日 | 4大3小</p>
+  <p style="margin-top:6px;">Generated with ❤️ by Coze Claude · 数据仅供参考，出行前请核实最新信息</p>
+</footer>
+
+<script>
+// Expand first day card by default
+document.querySelectorAll('.day-card').forEach((card, i) => {
+  if (i > 0) card.classList.remove('open');
+});
+
+// Intersection Observer for route bar highlighting
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = Array.from(document.querySelectorAll('.day-card')).indexOf(entry.target);
+      document.querySelectorAll('.route-bar .stop').forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.day-card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
